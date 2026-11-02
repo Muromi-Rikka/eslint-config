@@ -15,12 +15,6 @@ const suites: Suite[] = [
   },
   {
     configs: {
-      vueVersion: 2,
-    },
-    name: "vue2",
-  },
-  {
-    configs: {
       tailwindcss: true,
       tailwindcssConfigPath: "src/app.css",
     },
@@ -69,7 +63,9 @@ function serializeConfigs(configs: TypedFlatConfigItem[]) {
     if (c.rules) {
       clone.rules = Object.entries(c.rules)
         .map(([rule, value]) => {
-          return value === "off" || value === 0 ? `- ${rule}` : rule;
+          return value === "off" || value === 0
+            ? `- ${rule}`
+            : rule;
         })
         .toSorted((a, b) => a.localeCompare(b));
     }

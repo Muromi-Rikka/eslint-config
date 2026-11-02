@@ -42,7 +42,11 @@ export async function jsdoc(options: OptionsOverrides = {}): Promise<TypedFlatCo
         "jsdoc/require-throws": "error",
         "jsdoc/require-yields": "off",
         "jsdoc/require-yields-check": "error",
-        "jsdoc/tag-lines": ["error", "any", { startLines: 1 }],
+        "jsdoc/tag-lines": [
+          "error",
+          "any",
+          { startLines: 1 },
+        ],
         ...overrides,
       },
     },

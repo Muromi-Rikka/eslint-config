@@ -32,7 +32,7 @@
   "types": "./dist/index.d.mts",
   "files": ["dist"],
   "engines": {
-    "node": ">=24.0.0"
+    "node": "^24.11.0 || >=26.0.0"
   },
   "scripts": {
     "build": "tsdown",
@@ -42,13 +42,13 @@
   },
   "peerDependencies": {
     "@renton/eslint-config": "workspace:*",
-    "eslint": "^9.0.0 || ^10.0.0"
+    "eslint": "^10.0.0"
   },
   "dependencies": {
     "@intlify/eslint-plugin-vue-i18n": "catalog:plugins",
     "@renton/eslint-config": "workspace:*",
     "@renton/eslint-config-frontend": "workspace:*",
-    "eslint-plugin-vue": "catalog:plugins",
+    "eslint-plugin-vuekit": "catalog:plugins",
     "typescript-eslint": "catalog:plugins",
     "vue-eslint-parser": "catalog:plugins"
   },

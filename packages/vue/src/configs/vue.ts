@@ -10,24 +10,19 @@ export interface OptionsVueConfig extends OptionsOverrides {
    * @default true
    */
   typescript?: boolean;
-
-  vueVersion?: 2 | 3;
 }
 
 export async function vue(options: OptionsVueConfig = {}): Promise<TypedFlatConfigItem[]> {
   const {
     overrides = {},
     typescript = true,
-    vueVersion = 3,
   } = options;
 
-  const pluginVue = await interopDefault(import("eslint-plugin-vue"));
+  const pluginVue = await interopDefault(import("eslint-plugin-vuekit"));
 
-  const vueConfigs = vueVersion === 3
-    ? pluginVue.configs["flat/recommended"]
-    : pluginVue.configs["flat/vue2-recommended"];
+  const vueConfigs = pluginVue.configs.recommended;
 
-  const vueConfigsRenamed = vueConfigs.map((config: any, index: number) => ({
+  const vueConfigsRenamed = vueConfigs.map((config: TypedFlatConfigItem, index: number) => ({
     ...config,
     name: `renton/vue/setup/${index}`,
   }));
@@ -62,8 +57,18 @@ export async function vue(options: OptionsVueConfig = {}): Promise<TypedFlatConf
       rules: {
         "vue/attribute-hyphenation": "error",
         "vue/attributes-order": "error",
-        "vue/block-order": ["error", { order: ["script", "template", "style"] }],
-        "vue/define-macros-order": ["error", { order: ["defineProps", "defineEmits"] }],
+        "vue/block-order": [
+          "error",
+          {
+            order: ["script", "template", "style"],
+          },
+        ],
+        "vue/define-macros-order": [
+          "error",
+          {
+            order: ["defineProps", "defineEmits"],
+          },
+        ],
         "vue/html-closing-bracket-newline": "error",
         "vue/html-closing-bracket-spacing": "error",
         "vue/html-end-tags": "error",

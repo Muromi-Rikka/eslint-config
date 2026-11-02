@@ -48,7 +48,10 @@ export async function test(
         "antfu/no-top-level-await": "off",
         "no-unused-expressions": "off",
 
-        "test/consistent-test-it": ["error", { fn: "it", withinDescribe: "it" }],
+        "test/consistent-test-it": [
+          "error",
+          { fn: "it", withinDescribe: "it" },
+        ],
         "test/no-identical-title": "error",
         "test/no-import-node-test": "error",
         "test/no-only-tests": isInEditor ? "warn" : "error",

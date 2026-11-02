@@ -50,7 +50,10 @@ export async function rentonReact(
   }
 
   const renamedConfigs = renamePluginInConfigs(configs, PLUGIN_RENAMING_REACT);
-  const allConfigs = [...baseConfigs, ...renamedConfigs];
+  const allConfigs = [
+    ...baseConfigs,
+    ...renamedConfigs,
+  ];
 
   if (enableTailwindcss) {
     allConfigs.push(...(await tailwindcss({ cssConfigPath: tailwindcssConfigPath! })));

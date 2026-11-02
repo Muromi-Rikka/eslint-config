@@ -18,7 +18,9 @@ export async function updateEslintFiles(result: PromptResult): Promise<void> {
   const packageContent = await fsp.readFile(pathPackageJSON, "utf8");
   const package_: Record<string, any> = JSON.parse(packageContent);
 
-  const configFileName = package_.type === "module" ? "eslint.config.js" : "eslint.config.mjs";
+  const configFileName = package_.type === "module"
+    ? "eslint.config.js"
+    : "eslint.config.mjs";
   const pathFlatConfig = path.join(cwd, configFileName);
 
   const configLines: string[] = [];

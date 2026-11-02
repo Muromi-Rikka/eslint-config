@@ -8,6 +8,7 @@ const configs: any[] = [
     antislop: true,
     command: true,
     disables: true,
+    e18e: true,
     formatters: false,
     gitignore: false,
     jsdoc: true,

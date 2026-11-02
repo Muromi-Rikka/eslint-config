@@ -45,11 +45,15 @@
     "test:watch": "vitest"
   },
   "peerDependencies": {
+    "@e18e/eslint-plugin": ">=0.8.1",
     "eslint": "^9.0.0 || ^10.0.0",
     "eslint-plugin-slop": ">=0.1.1",
     "eslint-plugin-sonarjs": ">=4.0.0"
   },
   "peerDependenciesMeta": {
+    "@e18e/eslint-plugin": {
+      "optional": true
+    },
     "eslint-plugin-slop": {
       "optional": true
     },
@@ -89,6 +93,7 @@
     "yaml-eslint-parser": "catalog:plugins"
   },
   "devDependencies": {
+    "@e18e/eslint-plugin": "catalog:plugins",
     "eslint": "catalog:",
     "eslint-plugin-slop": "catalog:plugins",
     "eslint-plugin-sonarjs": "catalog:plugins",

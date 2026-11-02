@@ -11,21 +11,31 @@ export async function antislop(options: OptionsAntislop = {}): Promise<TypedFlat
   } = options;
 
   await ensurePackages([
-    ...(slop ? ["eslint-plugin-slop"] : []),
-    ...(sonarjs ? ["eslint-plugin-sonarjs"] : []),
+    ...(slop
+      ? ["eslint-plugin-slop"]
+      : []),
+    ...(sonarjs
+      ? ["eslint-plugin-sonarjs"]
+      : []),
   ]);
 
   const [
     pluginSlop,
     pluginSonarjs,
   ] = await Promise.all([
-    slop ? interopDefault(import("eslint-plugin-slop")) : undefined,
-    sonarjs ? interopDefault(import("eslint-plugin-sonarjs")) : undefined,
+    slop
+      ? interopDefault(import("eslint-plugin-slop"))
+      : undefined,
+    sonarjs
+      ? interopDefault(import("eslint-plugin-sonarjs"))
+      : undefined,
   ]);
 
   return [
     {
-      ...(typeof slop === "object" && { settings: { slop } }),
+      ...(typeof slop === "object" && {
+        settings: { slop },
+      }),
       name: "renton/antislop/setup",
       plugins: {
         ...(slop && { slop: pluginSlop }),
@@ -35,19 +45,26 @@ export async function antislop(options: OptionsAntislop = {}): Promise<TypedFlat
     // `no-em-dash` supports any language, so it's applied across all
     // prose-bearing file types instead of being limited to JS/TS
     ...(slop
-      ? [{
-          files: [...GLOB_ALL_SRC, GLOB_JSONC, GLOB_TOML, GLOB_GRAPHQL],
-          /**
+      ? [
+          {
+            files: [
+              ...GLOB_ALL_SRC,
+              GLOB_JSONC,
+              GLOB_TOML,
+              GLOB_GRAPHQL,
+            ],
+            /**
            * Markdown code fences are already scanned as part of the raw
            * Markdown text, so exclude the virtual embedded-code files to
            * avoid reporting the same em dash twice
            */
-          ignores: [GLOB_MARKDOWN_CODE],
-          name: "renton/antislop/rules/universal",
-          rules: {
-            "slop/no-em-dash": "error",
-          },
-        } as TypedFlatConfigItem]
+            ignores: [GLOB_MARKDOWN_CODE],
+            name: "renton/antislop/rules/universal",
+            rules: {
+              "slop/no-em-dash": "error",
+            },
+          } as TypedFlatConfigItem,
+        ]
       : []),
     {
       files: [GLOB_SRC],
@@ -65,7 +82,9 @@ export async function antislop(options: OptionsAntislop = {}): Promise<TypedFlat
         // Curated subset of SonarJS focusing on redundant and duplicated code,
         // picked to complement the rest of the config without requiring type information
         ...(sonarjs && {
-          ...(cognitiveComplexity !== false && { "sonarjs/cognitive-complexity": ["error", cognitiveComplexity] }),
+          ...(cognitiveComplexity !== false && {
+            "sonarjs/cognitive-complexity": ["error", cognitiveComplexity],
+          }),
           "sonarjs/no-all-duplicated-branches": "error",
           "sonarjs/no-collapsible-if": "error",
           "sonarjs/no-commented-code": "error",

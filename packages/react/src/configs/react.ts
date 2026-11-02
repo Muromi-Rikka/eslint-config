@@ -40,7 +40,10 @@ export async function react(options: OptionsOverrides = {}): Promise<TypedFlatCo
         "@eslint-react/naming-convention-ref-name": "off",
         "react-hooks/exhaustive-deps": "warn",
         "react-hooks/rules-of-hooks": "error",
-        "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
+        "react-refresh/only-export-components": [
+          "warn",
+          { allowConstantExport: true },
+        ],
         ...overrides,
       } as Rules,
     },
@@ -48,7 +51,10 @@ export async function react(options: OptionsOverrides = {}): Promise<TypedFlatCo
       files,
       name: "renton/react/perfectionist",
       rules: {
-        "perfectionist/sort-jsx-props": ["error", { order: "asc", type: "natural" }],
+        "perfectionist/sort-jsx-props": [
+          "error",
+          { order: "asc", type: "natural" },
+        ],
       },
     },
   ];

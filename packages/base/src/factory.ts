@@ -5,6 +5,7 @@ import { antislop } from "./configs/antislop";
 import { command } from "./configs/command";
 import { comments } from "./configs/comments";
 import { disables } from "./configs/disables";
+import { e18e } from "./configs/e18e";
 import { ignores } from "./configs/ignores";
 import { imports } from "./configs/imports";
 import { javascript } from "./configs/javascript";
@@ -43,6 +44,7 @@ export async function renton(
     command: enableCommand = true,
     componentExts: componentExtensions = [],
     disables: enableDisables = true,
+    e18e: enableE18e = false,
     formatters: enableFormatters = false,
     gitignore = true,
     jsdoc: enableJsdoc = true,
@@ -63,11 +65,16 @@ export async function renton(
     yaml: enableYaml = true,
   } = options;
 
-  const stylisticOptions = typeof enableStylistic === "object" ? enableStylistic : undefined;
+  const stylisticOptions = typeof enableStylistic === "object"
+    ? enableStylistic
+    : undefined;
 
   // Enable JSX in stylistic if JSX is enabled
-  if (stylisticOptions && !("jsx" in stylisticOptions))
-    stylisticOptions.jsx = typeof enableJsx === "object" ? true : enableJsx;
+  if (stylisticOptions && !("jsx" in stylisticOptions)) {
+    stylisticOptions.jsx = typeof enableJsx === "object"
+      ? true
+      : enableJsx;
+  }
 
   const isInEditor = isInEditorEnvironment();
 
@@ -106,11 +113,15 @@ export async function renton(
   }
 
   if (enableJsx) {
-    configs.push(jsx(enableJsx === true ? {} : enableJsx));
+    configs.push(jsx(enableJsx === true
+      ? {}
+      : enableJsx));
   }
 
   if (enableTypescript) {
-    const optionsTypescript = typeof enableTypescript === "object" ? enableTypescript : {};
+    const optionsTypescript = typeof enableTypescript === "object"
+      ? enableTypescript
+      : {};
     configs.push(typescript({
       ...optionsTypescript,
       componentExts: optionsTypescript.componentExts ?? componentExtensions,
@@ -120,7 +131,9 @@ export async function renton(
   }
 
   if (enableAntislop) {
-    const optionsAntislop = typeof enableAntislop === "object" ? enableAntislop : {};
+    const optionsAntislop = typeof enableAntislop === "object"
+      ? enableAntislop
+      : {};
     configs.push(antislop(optionsAntislop));
   }
 
@@ -147,7 +160,9 @@ export async function renton(
   }
 
   if (enablePnpm) {
-    const optionsPnpm = typeof enablePnpm === "object" ? enablePnpm : {};
+    const optionsPnpm = typeof enablePnpm === "object"
+      ? enablePnpm
+      : {};
     configs.push(pnpm({
       isInEditor,
       json: enableJsonc,
@@ -168,10 +183,18 @@ export async function renton(
     configs.push(unicorn());
   }
 
+  if (enableE18e) {
+    configs.push(e18e(enableE18e === true
+      ? {}
+      : enableE18e));
+  }
+
   if (enableFormatters) {
     const { formatters: loadFormatters } = await import("./configs/formatters");
     configs.push(loadFormatters(
-      enableFormatters === true ? {} : enableFormatters,
+      enableFormatters === true
+        ? {}
+        : enableFormatters,
       stylisticOptions || {},
     ));
   }

@@ -14,7 +14,6 @@ export async function rentonVue(
     vue: enableVue = true,
     vueI18n: enableVueI18n = false,
     vueI18nLocaleDir,
-    vueVersion = 3,
     ...baseOptions
   } = options;
 
@@ -30,11 +29,16 @@ export async function rentonVue(
 
   const baseConfigs = await renton({
     ...baseOptions,
-    ...(enableVue && { componentExts: ["vue", ...(baseOptions.componentExts ?? [])] }),
+    ...(enableVue && {
+      componentExts: [
+        "vue",
+        ...(baseOptions.componentExts ?? []),
+      ],
+    }),
   });
 
   const vueConfigs = enableVue
-    ? await vue({ typescript: typescriptEnabled, vueVersion })
+    ? await vue({ typescript: typescriptEnabled })
     : [];
 
   const vueI18nConfigs = enableVueI18n
@@ -45,7 +49,12 @@ export async function rentonVue(
     ? await tailwindcss({ cssConfigPath: tailwindcssConfigPath! })
     : [];
 
-  const allConfigs = [...baseConfigs, ...vueConfigs, ...vueI18nConfigs, ...tailwindcssConfigs];
+  const allConfigs = [
+    ...baseConfigs,
+    ...vueConfigs,
+    ...vueI18nConfigs,
+    ...tailwindcssConfigs,
+  ];
 
   if (userConfigs.length > 0) {
     allConfigs.push(...userConfigs);

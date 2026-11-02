@@ -37,6 +37,16 @@ export interface OptionsConfig {
   disables?: boolean;
 
   /**
+   * Enable performance and modernization rules from `@e18e/eslint-plugin`.
+   *
+   * Requires installing:
+   * - `@e18e/eslint-plugin`
+   *
+   * @default false
+   */
+  e18e?: boolean | OptionsOverrides;
+
+  /**
    * Use external formatters to format files.
    *
    * Requires installing:

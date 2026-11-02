@@ -19,7 +19,9 @@ export async function baseline(options: OptionsBaselineConfig = {}): Promise<Typ
 
   const pluginBaseline = await interopDefault(import("eslint-plugin-baseline-js"));
 
-  const resolvedOptions = typeof baselineOptions === "object" ? baselineOptions : {};
+  const resolvedOptions = typeof baselineOptions === "object"
+    ? baselineOptions
+    : {};
 
   return [
     {

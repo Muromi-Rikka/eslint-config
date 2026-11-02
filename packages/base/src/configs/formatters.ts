@@ -31,7 +31,9 @@ export async function formatters(
   await ensurePackages([
     "eslint-plugin-format",
     options.astro ? "prettier-plugin-astro" : undefined,
-    (options.xml || options.svg) ? "@prettier/plugin-xml" : undefined,
+    (options.xml || options.svg)
+      ? "@prettier/plugin-xml"
+      : undefined,
   ]);
 
   const {
@@ -49,7 +51,9 @@ export async function formatters(
       printWidth: 120,
       semi,
       singleQuote: quotes === "single",
-      tabWidth: typeof indent === "number" ? indent : 2,
+      tabWidth: typeof indent === "number"
+        ? indent
+        : 2,
       trailingComma: "all",
       useTabs: indent === "tab",
     } satisfies VendoredPrettierOptions,
@@ -64,8 +68,12 @@ export async function formatters(
   };
 
   const dprintOptions = {
-    indentWidth: typeof indent === "number" ? indent : 2,
-    quoteStyle: quotes === "single" ? "preferSingle" : "preferDouble",
+    indentWidth: typeof indent === "number"
+      ? indent
+      : 2,
+    quoteStyle: quotes === "single"
+      ? "preferSingle"
+      : "preferDouble",
     useTabs: indent === "tab",
     // @ts-expect-error - `options.dprintOptions` is boolean
     ...options.dprintOptions,
@@ -160,7 +168,10 @@ export async function formatters(
       rules: {
         "format/prettier": [
           "error",
-          mergePrettierOptions({ ...prettierXmlOptions, ...prettierOptions }, {
+          mergePrettierOptions({
+            ...prettierXmlOptions,
+            ...prettierOptions,
+          }, {
             parser: "xml",
             plugins: [
               "@prettier/plugin-xml",
@@ -181,7 +192,10 @@ export async function formatters(
       rules: {
         "format/prettier": [
           "error",
-          mergePrettierOptions({ ...prettierXmlOptions, ...prettierOptions }, {
+          mergePrettierOptions({
+            ...prettierXmlOptions,
+            ...prettierOptions,
+          }, {
             parser: "xml",
             plugins: [
               "@prettier/plugin-xml",

@@ -2,7 +2,7 @@
   <img src="./assets/readme/hero.svg" width="100%" alt="@renton/eslint-config-vue — ESLint flat config for Vue 3 projects with vue-i18n and Tailwind CSS">
 </p>
 
-Opinionated ESLint flat config for Vue 3 projects. Extends [`@renton/eslint-config`](../base) with Vue-specific rules. Part of the [`@renton/eslint-config`](../../) monorepo.
+Opinionated ESLint flat config for Vue 3 projects. Extends [`@renton/eslint-config`](../base) with Vue-specific rules. Part of the [`@renton/eslint-config`](../../) monorepo. Requires ESLint 10+.
 
 ## Install
 
@@ -37,7 +37,7 @@ Extends all [base plugins](../base#included-plugins) plus:
 
 | Plugin | Description |
 |--------|-------------|
-| `eslint-plugin-vue` | Vue 3 rules |
+| `eslint-plugin-vuekit` | Vue 3 rules |
 | `vue-eslint-parser` | Vue SFC parser |
 | `@intlify/eslint-plugin-vue-i18n` | vue-i18n rules (opt-in) |
 | `eslint-plugin-tailwindcss` | Tailwind CSS rules (opt-in) |

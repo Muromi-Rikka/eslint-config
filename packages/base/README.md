@@ -37,6 +37,7 @@ export default renton();
 | `eslint-plugin-unused-imports` | Remove unused imports |
 | `@eslint-community/eslint-plugin-eslint-comments` | ESLint directive comments |
 | `eslint-plugin-command` | Custom directives |
+| `@e18e/eslint-plugin` | Performance and modernization rules (opt-in) |
 
 ## Options
 
@@ -54,6 +55,7 @@ export default renton({
   markdown: true,        // Markdown linting
   gitignore: true,       // Auto-ignore .gitignore entries
   typeAware: false,      // Type-aware TypeScript rules (slower)
+  e18e: false,           // Performance rules (@e18e/eslint-plugin)
 });
 ```
 

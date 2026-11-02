@@ -73,13 +73,17 @@ export async function pnpm(options: OptionsPnpm = {}): Promise<TypedFlatConfigIt
         pnpm: pluginPnpm,
       },
       rules: {
-        "pnpm/yaml-enforce-settings": ["error", {
-          settings: {
-            minimumReleaseAgeExcludePrune: true,
-            shellEmulator: true,
-            trustPolicy: "no-downgrade",
+        "pnpm/yaml-enforce-settings": [
+          "error",
+          {
+            settings: {
+              minimumReleaseAgeExcludePrune: true,
+              shellEmulator: true,
+              trustPolicy: "no-downgrade",
+              trustPolicyExcludePrune: true,
+            },
           },
-        }],
+        ],
         "pnpm/yaml-no-duplicate-catalog-item": "error",
         "pnpm/yaml-no-unused-catalog-item": "error",
       },
@@ -159,6 +163,7 @@ export async function pnpm(options: OptionsPnpm = {}): Promise<TypedFlatConfigIt
                   "trustLockfile",
                   "trustPolicy",
                   "trustPolicyIgnoreAfter",
+                  "trustPolicyExcludePrune",
                   "trustPolicyExclude",
                   "update",
                 ],

@@ -22,7 +22,12 @@ export function renamePluginInConfigs(configs: TypedFlatConfigItem[], map: Recor
       clone.plugins = Object.fromEntries(
         Object.entries(clone.plugins)
           .map(([key, value]) => {
-            return [Object.hasOwn(map, key) ? map[key] : key, value];
+            return [
+              Object.hasOwn(map, key)
+                ? map[key]
+                : key,
+              value,
+            ];
           }),
       );
     }
@@ -47,7 +52,9 @@ export function renameRules(
 }
 
 export function toArray<T>(value: T | T[]): T[] {
-  return Array.isArray(value) ? value : [value];
+  return Array.isArray(value)
+    ? value
+    : [value];
 }
 
 export const parserPlain = {
@@ -83,7 +90,9 @@ export async function ensurePackages(packages: (string | undefined)[]): Promise<
   try {
     const p = await import("@clack/prompts");
     const result = await p.confirm({
-      message: `${nonExistingPackages.length === 1 ? "Package is" : "Packages are"} required for this config: ${nonExistingPackages.join(", ")}. Do you want to install them?`,
+      message: `${nonExistingPackages.length === 1
+        ? "Package is"
+        : "Packages are"} required for this config: ${nonExistingPackages.join(", ")}. Do you want to install them?`,
     });
     if (result) {
       const { installPackage } = await import("@antfu/install-pkg");

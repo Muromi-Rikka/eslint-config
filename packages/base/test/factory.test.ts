@@ -64,6 +64,12 @@ const suites: Suite[] = [
     },
     name: "lib",
   },
+  {
+    configs: {
+      e18e: true,
+    },
+    name: "e18e",
+  },
 ];
 
 const ignoreConfigs: Set<string> = new Set([
@@ -98,7 +104,9 @@ function serializeConfigs(configs: TypedFlatConfigItem[]) {
     if (c.rules) {
       clone.rules = Object.entries(c.rules)
         .map(([rule, value]) => {
-          return value === "off" || value === 0 ? `- ${rule}` : rule;
+          return value === "off" || value === 0
+            ? `- ${rule}`
+            : rule;
         })
         .toSorted((a, b) => a.localeCompare(b));
     }

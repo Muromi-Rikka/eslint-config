@@ -60,6 +60,7 @@ export async function sortPackageJson(): Promise<TypedFlatConfigItem[]> {
               "peerDependencies",
               "peerDependenciesMeta",
               "dependencies",
+              "inlinedDependencies",
               "optionalDependencies",
               "devDependencies",
               "pnpm",
@@ -69,8 +70,20 @@ export async function sortPackageJson(): Promise<TypedFlatConfigItem[]> {
               "simple-git-hooks",
               "lint-staged",
               "eslintConfig",
+              "prettier",
+              "tsdown",
             ],
             pathPattern: "^$",
+          },
+          {
+            order: [
+              "cpu",
+              "os",
+              "libc",
+              "runtime",
+              "packageManager",
+            ],
+            pathPattern: "^devEngines$",
           },
           {
             order: { type: "asc" },
@@ -86,7 +99,7 @@ export async function sortPackageJson(): Promise<TypedFlatConfigItem[]> {
           },
           {
             order: { type: "asc" },
-            pathPattern: String.raw`^workspaces\.catalogs\.[^.]+$`,
+            pathPattern: String.raw`^workspaces\.catalogs(?:\.[^.]+|\[".+"\])$`,
           },
           {
             order: [
@@ -111,7 +124,7 @@ export async function sortPackageJson(): Promise<TypedFlatConfigItem[]> {
               "pre-push",
               "pre-auto-gc",
             ],
-            pathPattern: "^(?:gitHooks|husky|simple-git-hooks)$",
+            pathPattern: String.raw`^(?:gitHooks|husky|\["simple-git-hooks"\])$`,
           },
         ],
       },

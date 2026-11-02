@@ -18,7 +18,10 @@ export async function stylistic(options: StylisticOptions = {}): Promise<TypedFl
     jsx,
     quotes,
     semi,
-  } = { ...defaults, ...options };
+  } = {
+    ...defaults,
+    ...options,
+  };
 
   const pluginStylistic = await interopDefault(import("@stylistic/eslint-plugin"));
 
@@ -46,10 +49,17 @@ export async function stylistic(options: StylisticOptions = {}): Promise<TypedFl
         "antfu/consistent-list-newline": "error",
         "antfu/curly": "error",
         "antfu/if-newline": "error",
+        "antfu/reasonable-newline": "error",
         "antfu/top-level-function": "error",
 
-        "style/generator-star-spacing": ["error", { after: true, before: false }],
-        "style/yield-star-spacing": ["error", { after: true, before: false }],
+        "style/generator-star-spacing": [
+          "error",
+          { after: true, before: false },
+        ],
+        "style/yield-star-spacing": [
+          "error",
+          { after: true, before: false },
+        ],
       },
     },
   ];

@@ -353,6 +353,7 @@
       "antfu/consistent-list-newline",
       "antfu/curly",
       "antfu/if-newline",
+      "antfu/reasonable-newline",
       "antfu/top-level-function",
       "style/array-bracket-spacing",
       "style/arrow-parens",

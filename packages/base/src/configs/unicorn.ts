@@ -20,6 +20,13 @@ export async function unicorn(options: OptionsOverrides = {}): Promise<TypedFlat
         ...pluginUnicorn.configs.recommended.rules,
 
         "unicorn/consistent-destructuring": "off",
+        // `e18e` is the ecosystem/product name, not an abbreviation of `error`/`event`
+        "unicorn/name-replacements": [
+          "error",
+          {
+            ignore: ["e18e", "E18e"],
+          },
+        ],
         "unicorn/no-array-reduce": "off",
         // Conflicts with our `jsdoc/require-asterisk-prefix` JSDoc style
         "unicorn/no-asterisk-prefix-in-documentation-comments": "off",
