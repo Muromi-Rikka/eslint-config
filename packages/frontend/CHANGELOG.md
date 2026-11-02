@@ -1,5 +1,53 @@
 # @renton/eslint-config-frontend
 
+## 2.0.0
+
+### Major Changes
+
+- Sync upstream antfu v10.0.0 and sxzz v8.9.2.
+  
+  ### Breaking changes
+  
+  - `antfu/reasonable-newline` is enabled in the stylistic config. Complex object
+    literals, arrays, and ternaries are now split across lines. Run `eslint --fix`
+    once after upgrading; the diff is formatting only.
+  - `pnpm/yaml-enforce-settings` now requires `trustPolicyExcludePrune: true` in
+    `pnpm-workspace.yaml`. `eslint --fix` prepends the key automatically. pnpm 12
+    honors it; pnpm 11 reports it as an unrecognized setting and ignores it.
+  - Vue: `eslint-plugin-vue` is replaced by `eslint-plugin-vuekit`, which requires
+    ESLint 10 and Node `^24.11.0 || >=26.0.0`. **Vue 2 support is dropped** — the
+    `vueVersion` option is removed, so a Vue 3-only config is the only
+    shape left.
+  
+  ### Features
+  
+  - New opt-in `e18e` option backed by `@e18e/eslint-plugin` (performance and
+    modernization rules). Off by default; enable with `e18e: true` or pass rule
+    overrides. Behavior-changing rewrites such as `prefer-array-at` and
+    `prefer-spread-syntax` stay off, and rules duplicated by `unicorn` are turned
+    off while the option is active.
+  
+  ### Changed
+  
+  - `package.json` key ordering covers `inlinedDependencies`, `prettier`, `tsdown`,
+    and a dedicated `devEngines` order.
+  - pnpm workspace and package.json path patterns accept bracket notation.
+  - `unicorn/name-replacements` ignores the `e18e` product name.
+  - Catalog plugins bumped (notably `eslint-plugin-antfu` 3.3, `typescript-eslint`
+    8.72, `eslint-plugin-perfectionist` 5.13, `eslint-plugin-jsdoc` 65.4).
+  
+  ### Upgrade
+  
+  ```bash
+  pnpm up -r @renton/eslint-config @renton/eslint-config-react @renton/eslint-config-vue
+  pnpm eslint . --fix
+  ```
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @renton/eslint-config@2.0.0
+
 ## 1.2.1
 
 ### Patch Changes
