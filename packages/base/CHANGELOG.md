@@ -1,5 +1,11 @@
 # @renton/eslint-config
 
+## 2.1.0
+
+### Minor Changes
+
+- Upgrade bundled ESLint plugins and tooling to their latest versions: `eslint` ^10.14.0, `@eslint/markdown` ^9.0.0, `globals` ^17.14.0, plus `eslint-typegen`, `@types/node` and `tsdown`. Rule type definitions in `typegen.ts` regenerated accordingly.
+
 ## 2.0.0
 
 ### Major Changes

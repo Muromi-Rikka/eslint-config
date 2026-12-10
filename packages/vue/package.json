@@ -1,7 +1,7 @@
 {
   "name": "@renton/eslint-config-vue",
   "type": "module",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "ESLint configuration for Vue.js and Vue I18n projects",
   "author": "Rikka <admin@rikka.cc>",
   "license": "MIT",
